@@ -93,7 +93,7 @@ func TestAuth(T *testing.T) {
 		},
 		Debug:      testing.Verbose(),
 		host:       server.URL,
-		httpClient: *client,
+		HTTPClient: client,
 	}
 
 	if err := b2.AuthorizeAccount(); err != nil {
@@ -156,7 +156,7 @@ func TestReAuth(T *testing.T) {
 			ApplicationKey: "test",
 		},
 		Debug:      testing.Verbose(),
-		httpClient: *client,
+		HTTPClient: client,
 		host:       server.URL,
 	}
 

@@ -35,7 +35,7 @@ func TestListBuckets(T *testing.T) {
 			ApplicationKey: "test",
 		},
 		Debug:      testing.Verbose(),
-		httpClient: *client,
+		HTTPClient: client,
 		host:       server.URL,
 	}
 

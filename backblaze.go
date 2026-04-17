@@ -48,11 +48,14 @@ type B2 struct {
 	// This must be set prior to creating a bucket struct
 	MaxIdleUploads int
 
+	// HTTPClient is the HTTP client used for API requests.
+	// If not set, http.DefaultClient is used.
+	HTTPClient *http.Client
+
 	// State
-	mutex      sync.Mutex
-	host       string
-	auth       *authorizationState
-	httpClient http.Client
+	mutex sync.Mutex
+	host  string
+	auth  *authorizationState
 }
 
 // The current auth state of the client. Can be individually invalidated by
@@ -88,6 +91,14 @@ func (a *authorizationState) invalidate() {
 
 	a.valid = false
 	a.authorizeAccountResponse = nil
+}
+
+// httpClient returns the HTTP client to use for requests.
+func (c *B2) httpClient() *http.Client {
+	if c.HTTPClient != nil {
+		return c.HTTPClient
+	}
+	return http.DefaultClient
 }
 
 // NewB2 creates a new Client for accessing the B2 API.
@@ -133,7 +144,7 @@ func (c *B2) internalAuthorizeAccount() error {
 	}
 	req.SetBasicAuth(keyID, c.ApplicationKey)
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient().Do(req)
 	if err != nil {
 		return err
 	}
@@ -209,7 +220,7 @@ func (c *B2) authGet(apiPath string) (*http.Response, *authorizationState, error
 		return nil, nil, err
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient().Do(req)
 	return resp, auth, err
 }
 
@@ -220,7 +231,7 @@ func (c *B2) authPost(apiPath string, body io.Reader) (*http.Response, *authoriz
 		return nil, nil, err
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient().Do(req)
 	return resp, auth, err
 }
 

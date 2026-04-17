@@ -158,7 +158,7 @@ func (b *Bucket) UploadHashedTypedFile(
 		}
 	}
 
-	resp, err := b.b2.httpClient.Do(req)
+	resp, err := b.b2.httpClient().Do(req)
 	if err != nil {
 		auth.Valid = false
 		return nil, err
@@ -264,7 +264,7 @@ func (c *B2) tryDownloadFileByID(requestBody []byte, fileRange *FileRange) (*Fil
 		req.Header.Add("Range", fmt.Sprintf("bytes=%d-%d", fileRange.Start, fileRange.End))
 	}
 
-	resp, err := c.httpClient.Do(req)
+	resp, err := c.httpClient().Do(req)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -436,7 +436,7 @@ func (b *Bucket) tryDownloadFileByName(fileName string, fileRange *FileRange) (*
 		req.Header.Add("Range", fmt.Sprintf("bytes=%d-%d", fileRange.Start, fileRange.End))
 	}
 
-	resp, err := b.b2.httpClient.Do(req)
+	resp, err := b.b2.httpClient().Do(req)
 	if err != nil {
 		return nil, nil, err
 	}

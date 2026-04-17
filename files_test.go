@@ -28,7 +28,7 @@ func TestDownloadFile(T *testing.T) {
 			ApplicationKey: "test",
 		},
 		Debug:      testing.Verbose(),
-		httpClient: *client,
+		HTTPClient: client,
 		host:       server.URL,
 	}
 
@@ -71,7 +71,7 @@ func TestDownloadFileRange(T *testing.T) {
 			ApplicationKey: "test",
 		},
 		Debug:      testing.Verbose(),
-		httpClient: *client,
+		HTTPClient: client,
 		host:       server.URL,
 	}
 
@@ -124,7 +124,7 @@ func TestDownloadReAuth(T *testing.T) {
 			ApplicationKey: "test",
 		},
 		Debug:      testing.Verbose(),
-		httpClient: *client,
+		HTTPClient: client,
 		host:       server.URL,
 	}
 
